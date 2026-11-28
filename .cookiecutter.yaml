@@ -8,6 +8,7 @@ default_context:
         - helicopyter>=2026.38.1
         - mkdocs-material
         - mkdocs-macros-plugin
+        - unicoda @ git+https://github.com/covingtron/unicoda@figure-fit-width
     python_optional_dependencies:
         test:
             - playwright
