@@ -4,6 +4,7 @@ programmer. Never waste time as Captain Obvious.
 Write self-documenting code as simply as possible. Functional, rule-of-three style is often
 simplest:
 * Define before use, close to use
+* Except when accumulating iteratively, prefer single static assignment
 * Inline single-use literals
 * For twice-used literals:
     - Rendered templates, tests, and migrations do not count as usages
@@ -51,6 +52,7 @@ simplest:
   `--keyword=arguments`
 * Use Python 3.12+ idioms like:
     - `from pytest import mark; @mark.parametrize()`
+    - Set `autospec=True` on `patch` and `patch.object` when creating magic mocks
     - `from pathlib import Path; Path('a') / 'b'`
     - `from subprocess import check_call, check_output; check_call(...); check_output(...)`
     - Usually easiest to not `re.compile` at all than worry about aliasing the builtin
@@ -59,6 +61,7 @@ simplest:
   appropriate punctuation; leave freestanding fragments unpunctuated. Use comma, colon, and
   semicolon frequently. Use parenthesis occasionally. Use em dash rarely, typeset as `--` two
   regular dashes or `&mdash;`.
+* Avoid referencing private repositories from public ones.
 * `git` well:
     - Avoid committing unrelated files by avoiding `git add -a`, `git add --all`, `git add .`, etc.
     - Keep prototypes, debug output, and similar files out of the worktree when practical:

@@ -47,7 +47,7 @@ ghp-import==2.1.0
     # via mkdocs
 greenlet==3.3.2
     # via playwright
-hadolint-py @ git+https://github.com/AleksaC/hadolint-py.git@6e7504451511eaeb62a3e7f14d63b0296cbf86eb
+hadolint-py @ git+https://github.com/AleksaC/hadolint-py.git@8a53051b5623bd74fe751b7865ed9407f4d59911
     # via mublog (pyproject.toml)
 helicopyter==2026.40.2
     # via mublog (pyproject.toml)
