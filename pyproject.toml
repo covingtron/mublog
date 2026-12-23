@@ -15,7 +15,7 @@ dependencies = [
     
     'mkdocs-material',
     
-    'unicoda @ git+https://github.com/covingtron/unicoda@figure-fit-width',
+    'unicoda @ git+https://github.com/covingtron/unicoda@bass-clef',
     
 ]
 
