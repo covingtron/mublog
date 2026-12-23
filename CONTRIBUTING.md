@@ -62,19 +62,19 @@ simplest:
   semicolon frequently. Use parenthesis occasionally. Use em dash rarely, typeset as `--` two
   regular dashes or `&mdash;`.
 * Avoid referencing private repositories from public ones.
+* Review autogeneration, autoformatting, and linting from `mise pre-commit-all`:
+    - GitHub Actions will bubble up failures and differences
+    - Fold reasonable updates into current work; adding more than 99 lines may warrant a
+      separate preparatory commit and Pull Request
+    - Respond proportionally to any nonsense from autoformatters, autogenerators, linters, and
+      type checkers such as by adding `default.extend-identifiers` entry for typos,
+      `directory/.gitignore`, or `# noqa: N123 terse reason`
 * `git` well:
     - Avoid committing unrelated files by avoiding `git add -a`, `git add --all`, `git add .`, etc.
     - Keep prototypes, debug output, and similar files out of the worktree when practical:
         * Save or move files generated during the current session to `/tmp`
         * Move leftovers from concurrent or historical sessions to `untracked/`
         * Do not use `.claude/` for scratch files; edits there are often gated
-    - Review autogeneration, autoformatting, and linting from `mise pre-commit-all`:
-        * GitHub Actions will bubble up failures including diffs
-        * Fold reasonable updates into current work; large changes may warrant a separate
-          preparatory commit and Pull Request
-        * Respond proportionally to any nonsense from autoformatters, autogenerators, linters, and
-          type checkers such as by adding `default.extend-identifiers` entry for typos,
-          `directory/.gitignore`, or `# noqa: N123 terse reason`
     - If asked to clobber uncommitted changes, copy to /tmp/ first
     - Avoid train-of-thought and bisect-breaking commits
     - Be ready to read the (appropriately filtered) git log:
@@ -91,6 +91,8 @@ simplest:
       describe the changes. Rename any slashed or prefixed branch handed to you before the first
       push. You are granted explicit, standing permission to use slashless branches and need not
       ask.
+    - Open Pull Requests early and often so human review and GitHub Actions checks can run in
+      parallel. Always open them ready for review. Convert to draft only to shelve work.
     - Expect concurrent edits to Pull Request title and description (top comment); always read
       before revising, with `mise gh-pr-read` and `mise gh-pr-edit` holding a lease between
     - Use `git commit --all --amend --no-edit` and squash/fixup to iterate on commits: updating
@@ -162,10 +164,12 @@ mise install  # .venv, node_modules, and mise shims
 diffstat
 gh
 gh stack link  # CCW workaround: gh api repos/{owner}/{repo}/stacks -F 'pull_requests[]=1' ...
+git diff --stat
 git restore
 git switch
 mise gh-pr-edit body 1 LEASE < body.md  # or title; LEASE from gh-pr-read
 mise gh-pr-read title 1  # or body; stdout content, stderr lease
+mise merge  # squash current PR or specify a PR number or branch, optionally --repo OWNER/REPO
 mise pre-commit-all
 mise test
 ```

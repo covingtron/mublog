@@ -213,7 +213,7 @@ typos==1.42.0
     # via mublog (pyproject.toml)
 tzdata==2025.3
     # via arrow
-unicoda @ git+https://github.com/covingtron/unicoda@61ef1cd87a82a9f43e9f5ed586261a716dc549f3
+unicoda @ git+https://github.com/covingtron/unicoda@59ccbb93b314069340a47365dc2790b8f9fd3dd7
     # via mublog (pyproject.toml)
 urllib3==2.6.3
     # via requests
