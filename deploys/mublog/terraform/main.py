@@ -5,9 +5,12 @@ from pathlib import Path
 
 from helicopyter import Block, only_main, provider, resource, terraform, tlocals
 
-terraform.required_providers(
-    cloudflare={'source': 'cloudflare/cloudflare', 'version': '5.27.0-startup.2'}
-)
+# Asset-only redeploys failed with "inconsistent result after apply" for:
+# * startup_time_ms until 5.29.0
+#   https://github.com/cloudflare/terraform-provider-cloudflare/issues/7446
+# * etag through 5.30.0; the next release should fix it, making workers_tag below unnecessary
+#   https://github.com/cloudflare/terraform-provider-cloudflare/issues/7532
+terraform.required_providers(cloudflare={'source': 'cloudflare/cloudflare', 'version': '5.30.0'})
 terraform.backend('s3')(
     bucket='terraform',
     key='mublog.tfstate',
@@ -27,6 +30,13 @@ tlocals(subdomain=Block('terraform.workspace == "main" ? "" : "${terraform.works
 
 resource.cloudflare_workers_script.this(
     account_id=environ['CLOUDFLARE_ACCOUNT_ID'],
+    # Hash assets so the provider replans etag
+    annotations={
+        'workers_tag': Block(
+            'sha256(join("", [for name in fileset("../../../site", "**") :'
+            ' "${name}${filesha256("../../../site/${name}")}"]))'
+        )
+    },
     compatibility_date='2025-01-17',
     content=(Path(__file__).parent / 'worker.js').read_text(),
     main_module='worker.js',
@@ -42,7 +52,7 @@ resource.cloudflare_workers_script.this(
 resource.cloudflare_dns_record.this(
     content='100::',
     count=Block('terraform.workspace == "main" ? 0 : 1'),
-    name=Block('terraform.workspace'),
+    name='${terraform.workspace}.cov.ing',
     proxied=True,
     ttl=1,
     type='AAAA',
