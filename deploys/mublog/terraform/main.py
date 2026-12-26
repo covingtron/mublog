@@ -13,20 +13,21 @@ from helicopyter.cloudflare import jam
 provide('cloudflare/cloudflare', '5.30.0')
 
 script = jam('cov.ing/ton/')
+del script.attributes['content'], script.attributes['main_module']
+del script.attributes['assets']['config']['run_worker_first']
 Block('moved')(**{
     'from': Block('cloudflare_workers_route.ton'),
     'to': Block('cloudflare_workers_route.this'),
 })
 
-for label, path in (('api', 'api/*'), ('favicon', 'favicon.svg'), ('robots', 'robots.txt')):
-    resource.cloudflare_workers_route(label)(
-        pattern=Block(
-            'terraform.workspace == "main" ? "cov.ing/%s" : "${terraform.workspace}.cov.ing/%s"'
-            % (path, path)
-        ),
-        script=script.script_name,
-        zone_id=environ['CLOUDFLARE_ZONE_ID'],
-    )
+resource.cloudflare_workers_route.robots(
+    pattern=Block(
+        'terraform.workspace == "main"'
+        ' ? "cov.ing/robots.txt" : "${terraform.workspace}.cov.ing/robots.txt"'
+    ),
+    script=script.script_name,
+    zone_id=environ['CLOUDFLARE_ZONE_ID'],
+)
 
 with only_main():
     resource.cloudflare_ruleset.append_slash(
