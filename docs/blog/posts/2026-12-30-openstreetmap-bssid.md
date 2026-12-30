@@ -117,7 +117,7 @@ Apple's service and showed how to follow devices between places.
 
 Of course, some people don't understand what's happening. So out of an abundance of caution, I'm okay
 focusing first on hardware owned by groups, such as academic institutions, governments, and
-corporations, to avoid identifying individuals by accident.
+corporations, to avoid forwarding broadcasts of identifying information.
 
 The OSM wiki says
 [private networks should not be tagged](https://wiki.openstreetmap.org/wiki/Key:internet_access#What_should_not_be_tagged),
