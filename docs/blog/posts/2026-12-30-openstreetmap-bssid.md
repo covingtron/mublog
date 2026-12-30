@@ -17,6 +17,21 @@ internet_access:fee=no
 internet_access:ssid=McDonalds Free WiFi
 ```
 
+## Steps to reproduce
+
+1. On Android, install [WiFiAnalyzer](https://f-droid.org/packages/com.vrem.wifianalyzer/) from
+   F-Droid.
+2. At the location, let it scan, then use its export function.
+3. Extract the SSID and BSSID. The export is `|` pipe separated and lists every network in range, so
+   keep only the relevant one:
+
+    ```bash
+    awk -F'|' '$2 == "McDonalds Free WiFi" {print $3}' export.txt | sort -u | paste -sd';'
+    # 20:a6:cd:f6:0a:61;20:a6:cd:f6:0a:71
+    ```
+
+4. Edit the place on [OpenStreetMap](https://www.openstreetmap.org/), adding the tags above.
+
 ## From BSSID to location
 
 The Service Set Identifier (SSID) is the network name people pick from a list. Branches of a chain
