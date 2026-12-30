@@ -49,11 +49,12 @@ The Basic Service Set Identifier (BSSID) is the 48-bit MAC address of the base s
 point, usually one per network name per radio. It is meant to be unique. A device that hears a
 known BSSID has a good idea where it is, even indoors where GPS struggles.
 
-[Overpass](https://wiki.openstreetmap.org/wiki/Overpass_API) can already look one up:
+[Overpass](https://wiki.openstreetmap.org/wiki/Overpass_API) can already look one up. The
+optional bounding box (south, west, north, east) limits the search to the Raleigh area:
 
 ```bash
 curl https://overpass.kumi.systems/api/interpreter --data-urlencode 'data=
-    [out:csv(name, ref, ::lat, ::lon; false; " ")];
+    [out:csv(name, ref, ::lat, ::lon; false; " ")][bbox:35.7,-78.9,36.0,-78.5];
     nwr["internet_access:bssid"~"20:a6:cd:f6:0a:61"];
     out center;'
 # McDonald's 15717 35.8360520 -78.6756684
