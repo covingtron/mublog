@@ -109,12 +109,15 @@ they moved.
 [Researchers collected the locations of 490 million BSSIDs](https://arxiv.org/abs/2405.14975) from
 Apple's service and showed how to follow devices between places.
 
-Some routers can change their BSSID, which breaks that trail. OpenWrt has a
-[`macaddr` setting](https://git.openwrt.org/web/tree/docs/uci_wireless.txt), though not all hardware
-supports it, and
-[Starlink randomizes BSSIDs](https://krebsonsecurity.com/2024/05/why-your-wi-fi-router-doubles-as-an-apple-airtag/).
-More simply, [ending the network name with `_nomap`](https://support.google.com/maps/answer/1725632)
-opts it out of Google's and Apple's databases.
+People with privacy concerns can do both of these:
+
+- Change the router's BSSID, especially when moving, to break that trail. OpenWrt has a
+  [`macaddr` setting](https://git.openwrt.org/web/tree/docs/uci_wireless.txt), though not all
+  hardware supports it.
+  [Starlink randomizes BSSIDs](https://krebsonsecurity.com/2024/05/why-your-wi-fi-router-doubles-as-an-apple-airtag/)
+  itself.
+- [End the network name with `_nomap`](https://support.google.com/maps/answer/1725632) to opt out of
+  Google's and Apple's databases.
 
 An access point routinely broadcasts its BSSID, typically about ten times a second and unencrypted.
 It's like a recording on repeat, playing a business's phone number. Anybody in earshot can hear it.
