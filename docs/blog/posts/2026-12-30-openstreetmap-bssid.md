@@ -106,5 +106,4 @@ family's router went when they moved.
 Apple's service and showed how to follow devices between places.
 
 So I'm focusing on hardware owned by groups, such as academic institutions, governments, and
-corporations, to avoid identifying individuals by accident. That also fits OSM's guidance that
-[private networks should not be tagged](https://wiki.openstreetmap.org/wiki/Key:internet_access#What_should_not_be_tagged).
+corporations, to avoid identifying individuals by accident.
