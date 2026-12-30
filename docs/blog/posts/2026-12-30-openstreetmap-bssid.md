@@ -21,7 +21,7 @@ internet_access:ssid=McDonalds Free WiFi
 
 1. On Android, install [WiFiAnalyzer](https://f-droid.org/packages/com.vrem.wifianalyzer/) from
    F-Droid.
-2. At the location, let it scan, then use its export function.
+2. At the location, let it scan, pause scanning, then use its export function.
 3. Extract the SSID and BSSID. The export is `|` pipe separated and lists every network in range, so
    keep only the relevant one:
 
