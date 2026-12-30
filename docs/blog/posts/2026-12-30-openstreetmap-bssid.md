@@ -28,8 +28,32 @@ their network `GoodCoffee77`, and every branch of a chain usually shares one nam
 The Basic Service Set Identifier (BSSID) is the 48-bit MAC address of the base station, or access
 point, usually one per network name per radio. It is meant to be unique, and it usually survives
 renaming the network. A phone or laptop that hears a known BSSID has a good idea where it is, even
-indoors where GPS struggles. Apple and Google run large proprietary databases on this principle.
-Mozilla's more open one [shut down in 2024](https://github.com/mozilla/ichnaea/issues/2065).
+indoors where GPS struggles.
+
+## A short history of location services
+
+Several projects have matched BSSIDs to places, but none offers a Wi-Fi database anyone can
+download and reuse:
+
+- **[WiGLE](https://wigle.net/)** has collected volunteers' sightings since 2001. Its
+  [license](https://wigle.net/eula.html) allows only personal, research, or educational use, and
+  forbids passing the data on to others without a separate commercial agreement.
+- **Apple and Google** run large proprietary databases, fed by the phones in our pockets.
+- **Mozilla Location Service** started in 2013 as a more open alternative and
+  [shut down in 2024](https://github.com/mozilla/ichnaea/issues/2065). It shared cell tower data,
+  but legal and privacy concerns
+  [kept its Wi-Fi data unpublished](https://github.com/beacondb/beacondb#beacondb).
+- **[beaconDB](https://beacondb.net/)** picked up where Mozilla left off. It answers location
+  queries today and plans public domain downloads, but has yet to publish any while it works out
+  how to obscure the data enough to protect people.
+
+The last two hit the same wall: collect every sighting and you collect people's homes, then can't
+share the result.
+
+OSM can start from the other end. Instead of dumping in every sighting ever, people curate each
+entry: this library, this access point, checked by someone who was there. The result would be far
+smaller, but shareable from the first entry, under OSM's
+[open license](https://www.openstreetmap.org/copyright).
 
 ## Who does this today?
 
@@ -89,6 +113,6 @@ tag too.
 
 Some mappers may object, and not only over privacy. One
 [argued back in 2011](https://wiki.openstreetmap.org/wiki/Talk:Key:internet_access) that Wi-Fi
-signal data is hard to verify and would clutter the map. That's a good reason not to import drive-by
-scans, which other projects such as [beaconDB](https://beacondb.net/) already collect. A tag on an
-existing cafe adds no clutter, and any customer with a laptop can check it.
+signal data is hard to verify and would clutter the map. That's a good reason to leave drive-by
+scans to other projects. A tag on an existing library adds no clutter, and any visitor with a
+laptop can check it.
