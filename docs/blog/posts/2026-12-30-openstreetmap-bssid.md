@@ -6,24 +6,25 @@ slug: osm-bssid
 # Put your organization's BSSIDs on OpenStreetMap
 
 If your company, school, or government office offers public Wi-Fi, OpenStreetMap (OSM) can already
-say so:
+say so. Here are some tags from the
+[McDonald's near Crabtree in Raleigh](https://www.openstreetmap.org/node/1244314606):
 
 ```
 internet_access=wlan
-internet_access:fee=customers
-internet_access:ssid=GoodCoffee77
+internet_access:fee=no
+internet_access:ssid=McDonalds Free WiFi
 ```
 
-I'd like to see one more tag under that `internet_access` prefix:
+I'd like to see one more tag under that `internet_access` prefix, so I recently added it there:
 
 ```
-internet_access:bssid=00:00:5e:00:53:01;00:00:5e:00:53:02
+internet_access:bssid=20:a6:cd:f6:0a:61;20:a6:cd:f6:0a:71
 ```
 
 ## Name versus number
 
 The Service Set Identifier (SSID) is the network name people pick from a list. Anyone can call
-their network `GoodCoffee77`, and every branch of a chain usually shares one name.
+their network `McDonalds Free WiFi`, and branches of a chain usually share one name.
 
 The Basic Service Set Identifier (BSSID) is the 48-bit MAC address of the base station, or access
 point, usually one per network name per radio. It is meant to be unique, and it usually survives
@@ -51,13 +52,14 @@ The last two hit the same wall: collect every sighting and you collect people's 
 share the result.
 
 OSM can start from the other end. Instead of dumping in every sighting ever, people curate each
-entry: this library, this access point, checked by someone who was there. The result would be far
-smaller, but shareable from the first entry, under OSM's
+entry: this McDonald's, these access points, checked by someone who was there. The result would be
+far smaller, but shareable from the first entry, under OSM's
 [open license](https://www.openstreetmap.org/copyright).
 
 ## Who does this today?
 
-Almost nobody. As of 2026-12-30, [taginfo](https://taginfo.openstreetmap.org/) counts:
+Almost nobody. As of 2026-12-30, not yet including my McDonald's edit,
+[taginfo](https://taginfo.openstreetmap.org/) counts:
 
 | Key | Objects | Comments |
 |---|---|---|
@@ -89,12 +91,12 @@ So I'd draw the line where OSM already does. Its wiki says
 including campus Wi-Fi only students can use.
 
 I'd go one step further and focus on hardware owned by a group: academic institutions,
-governments, and corporations. A library's access point identifies a library. An access point
+governments, and corporations. A McDonald's access point identifies a McDonald's. An access point
 owned by one person can identify that person, even by accident, so leave out home offices and
 one-person businesses run from home, even if customers use the Wi-Fi.
 
-An organization publishing its own public access points is listing its own phone number. Nobody
-should be listing their neighbor's.
+An organization publishing its own public access points is listing its own phone number. A customer
+adding McDonald's is writing down a number played aloud. Nobody should be listing their neighbor's.
 
 ## How to tag yours
 
@@ -114,5 +116,5 @@ tag too.
 Some mappers may object, and not only over privacy. One
 [argued back in 2011](https://wiki.openstreetmap.org/wiki/Talk:Key:internet_access) that Wi-Fi
 signal data is hard to verify and would clutter the map. That's a good reason to leave drive-by
-scans to other projects. A tag on an existing library adds no clutter, and any visitor with a
+scans to other projects. A tag on an existing McDonald's adds no clutter, and any customer with a
 laptop can check it.
