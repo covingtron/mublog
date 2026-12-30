@@ -91,7 +91,7 @@ As of 2026-12-30, not yet including my McDonald's edit,
 | [`internet_access:bssid`](https://taginfo.openstreetmap.org/keys/internet_access%3Abssid) | 19 | Undocumented; 16 are Telstra payphones in Australia |
 | `internet_access:wlan:bssid` | 16 | Undocumented; 7 are all zeros |
 | `wifi:bssid` | 9 | Gas meters! The values are 64 bits, too long for a BSSID |
-| `WIFI:BSSID` | 0 | Part of the complicated, abandoned [Radio Frequency proposal](https://wiki.openstreetmap.org/wiki/Proposal:Radio_Frequency) from 2016 |
+| `WIFI:BSSID` | 0 | Part of the many-protocol, abandoned [Radio Frequency proposal](https://wiki.openstreetmap.org/wiki/Proposal:Radio_Frequency) from 2016 |
 
 I'm using `internet_access:bssid` because it is the most common and matches the established
 `internet_access:ssid`. Like the payphones, I separate multiple values with `;` semicolons.
