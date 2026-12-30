@@ -107,3 +107,10 @@ Apple's service and showed how to follow devices between places.
 
 So I'm focusing on hardware owned by groups, such as academic institutions, governments, and
 corporations, to avoid identifying individuals by accident.
+
+The OSM wiki says
+[private networks should not be tagged](https://wiki.openstreetmap.org/wiki/Key:internet_access#What_should_not_be_tagged),
+including campus Wi-Fi only students can use. I'm guessing the motivation was to keep OSM focused on
+useful facts, and the authors weren't thinking of geolocation as a use. If you can't get online,
+why map it? But a device can hear a BSSID without joining the network. For geolocation, student-only
+access points are useful to the general public too.
