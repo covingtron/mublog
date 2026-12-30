@@ -26,9 +26,15 @@ internet_access:ssid=McDonalds Free WiFi
    keep only the relevant one:
 
     ```bash
-    awk -F'|' '$2 == "McDonalds Free WiFi" {print $3}' export.txt | sort -u | paste -sd';'
-    # 20:a6:cd:f6:0a:61;20:a6:cd:f6:0a:71
+    awk -F'|' '$2 == "McDonalds Free WiFi" {print $4, $6, $3}' export.txt | sort -nr
+    # -53dBm 2437MHz 20:a6:cd:f6:0a:61
+    # -58dBm 5220MHz 20:a6:cd:f6:0a:71
+    # -73dBm 5260MHz 20:a6:cd:f6:05:91
+    # -75dBm 2462MHz f0:5c:19:b2:79:e1
     ```
+
+    I tagged the two strongest, which look like the 2.4 GHz and 5 GHz radios of one nearby access
+    point.
 
 4. Edit the place on [OpenStreetMap](https://www.openstreetmap.org/), adding the tags above.
 
