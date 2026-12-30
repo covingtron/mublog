@@ -104,16 +104,20 @@ I'm using `internet_access:bssid` because it is the most common and matches the 
 
 [Forum](https://community.openstreetmap.org/t/mapping-wifi-bluetooth-ssids-and-cell-towers-for-geolocation/110583)
 participants have raised privacy and legal concerns, especially about networks in people's homes.
+A worldwide database reaches far beyond earshot, and can reveal where a family's router went when
+they moved.
+[Researchers collected the locations of 490 million BSSIDs](https://arxiv.org/abs/2405.14975) from
+Apple's service and showed how to follow devices between places.
+
+Some routers can change their BSSID, which breaks that trail. OpenWrt has a
+[`macaddr` setting](https://git.openwrt.org/web/tree/docs/uci_wireless.txt), though not all hardware
+supports it, and
+[Starlink randomizes BSSIDs](https://krebsonsecurity.com/2024/05/why-your-wi-fi-router-doubles-as-an-apple-airtag/).
 
 An access point routinely broadcasts its BSSID, typically about ten times a second and unencrypted.
 It's like a recording on repeat, playing a business's phone number. Anybody in earshot can hear it.
 I don't understand how anyone who understands what's happening could consider plaintext radio
 broadcasts private.
-
-Homes broadcast too, but a worldwide database reaches far beyond earshot, and can reveal where a
-family's router went when they moved.
-[Researchers collected the locations of 490 million BSSIDs](https://arxiv.org/abs/2405.14975) from
-Apple's service and showed how to follow devices between places.
 
 Of course, some people don't understand what's happening. So out of an abundance of caution, I'm okay
 focusing first on hardware owned by groups, such as academic institutions, governments, and
