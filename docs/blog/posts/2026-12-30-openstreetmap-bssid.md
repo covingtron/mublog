@@ -60,6 +60,9 @@ curl https://overpass.kumi.systems/api/interpreter --data-urlencode 'data=
 # McDonald's 15717 35.8360520 -78.6756684
 ```
 
+Hardware gets swapped, just as physical signs do. The usual crowdsourced routine of surveying
+periodically and fixing as needed should work great for both.
+
 ## A short history of location services
 
 Several projects have matched BSSIDs to places, but none offers a Wi-Fi database anyone can
@@ -104,13 +107,16 @@ participants have raised privacy and legal concerns, especially about networks i
 
 An access point routinely broadcasts its BSSID, typically about ten times a second and unencrypted.
 It's like a recording on repeat, playing a business's phone number. Anybody in earshot can hear it.
+I don't understand how anyone who understands what's happening could consider plaintext radio
+broadcasts private.
 
 Homes broadcast too, but a worldwide database reaches far beyond earshot, and can reveal where a
 family's router went when they moved.
 [Researchers collected the locations of 490 million BSSIDs](https://arxiv.org/abs/2405.14975) from
 Apple's service and showed how to follow devices between places.
 
-So I'm focusing on hardware owned by groups, such as academic institutions, governments, and
+Of course, some people don't understand what's happening. So out of an abundance of caution, I'm okay
+focusing first on hardware owned by groups, such as academic institutions, governments, and
 corporations, to avoid identifying individuals by accident.
 
 The OSM wiki says
