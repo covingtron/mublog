@@ -54,10 +54,10 @@ known BSSID has a good idea where it is, even indoors where GPS struggles.
 
 ```bash
 curl https://overpass.kumi.systems/api/interpreter --data-urlencode 'data=
-    [out:csv(::lat, ::lon, name; false)];
+    [out:csv(name, ref, ::lat, ::lon; false; " ")];
     nwr["internet_access:bssid"~"20:a6:cd:f6:0a:61"];
     out center;'
-# 35.8360520	-78.6756684	McDonald's
+# McDonald's 15717 35.8360520 -78.6756684
 ```
 
 ## A short history of location services
