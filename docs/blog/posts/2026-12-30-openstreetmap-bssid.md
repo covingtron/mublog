@@ -8,7 +8,7 @@ slug: osm-bssid
 I'm adding Wi-Fi access point identifiers to OpenStreetMap (OSM) so they can be used for
 geolocation. I recently edited the
 [McDonald's near Crabtree in Raleigh](https://www.openstreetmap.org/node/1244314606), which now has
-these tags among others:
+these tags:
 
 ```
 internet_access=wlan
@@ -38,8 +38,7 @@ internet_access:ssid=McDonalds Free WiFi
 
 4. Install [Vespucci](https://f-droid.org/packages/de.blau.android/), an OSM editor, from F-Droid.
    Download the map data around the place and add the tags above.
-5. Upload the changes from Vespucci to OSM, which requires an
-   [OSM account](https://www.openstreetmap.org/user/new).
+5. Upload the changes from Vespucci to OSM.
 
 ## From BSSID to location
 
