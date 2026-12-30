@@ -36,7 +36,10 @@ internet_access:ssid=McDonalds Free WiFi
     I tagged the two strongest, which look like the 2.4 GHz and 5 GHz radios of one nearby access
     point.
 
-4. Edit the place on [OpenStreetMap](https://www.openstreetmap.org/), adding the tags above.
+4. Install [Vespucci](https://f-droid.org/packages/de.blau.android/), an OSM editor, from F-Droid.
+   Download the map data around the place and add the tags above.
+5. Upload the changes from Vespucci to OSM, which requires an
+   [OSM account](https://www.openstreetmap.org/user/new).
 
 ## From BSSID to location
 
