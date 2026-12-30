@@ -74,12 +74,13 @@ download and reuse:
   [kept its Wi-Fi data unpublished](https://github.com/beacondb/beacondb#beacondb).
 - **[beaconDB](https://beacondb.net/)** picked up where Mozilla left off. It answers location
   queries today and plans public domain downloads, but has yet to publish any while it works out
-  how to obscure the data enough to protect people.
+  how to obscure the data enough to protect people. Its founder
+  [asked OSM contributors for advice](https://community.openstreetmap.org/t/mapping-wifi-bluetooth-ssids-and-cell-towers-for-geolocation/110583/9).
 
 With OSM, people curate each entry instead of dumping in every sighting ever. The result is far
 smaller, but shareable under OSM's [open license](https://www.openstreetmap.org/copyright).
 
-## Existing tags
+## Prior art
 
 As of 2026-12-30, not yet including my McDonald's edit,
 [taginfo](https://taginfo.openstreetmap.org/) counts:
@@ -90,6 +91,7 @@ As of 2026-12-30, not yet including my McDonald's edit,
 | [`internet_access:bssid`](https://taginfo.openstreetmap.org/keys/internet_access%3Abssid) | 19 | Undocumented; 16 are Telstra payphones in Australia |
 | `internet_access:wlan:bssid` | 16 | Undocumented; 7 are all zeros |
 | `wifi:bssid` | 9 | Gas meters! The values are 64 bits, too long for a BSSID |
+| `WIFI:BSSID` | 0 | Part of the complicated, abandoned [Radio Frequency proposal](https://wiki.openstreetmap.org/wiki/Proposal:Radio_Frequency) from 2016 |
 
 I'm using `internet_access:bssid` because it is the most common and matches the established
 `internet_access:ssid`. Like the payphones, I separate multiple values with `;` semicolons.
