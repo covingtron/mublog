@@ -20,3 +20,4 @@ def test_terraform_synthesis(tmp_path: Path):
     generated = (target / 'main.tf').read_text()
     assert 'cov.ing/*"' not in generated
     assert 'count = terraform.workspace == "main" ? 1 : 0' in generated
+    assert r'http.host eq \"cov.ing\" and http.request.uri.path eq \"/\"' in generated

@@ -60,7 +60,7 @@ with only_main():
                     }
                 },
                 'description': 'Redirect root to ton',
-                'expression': 'http.request.uri.path eq "/"',
+                'expression': 'http.host eq "cov.ing" and http.request.uri.path eq "/"',
             },
         ],
     )
